@@ -39,11 +39,13 @@ public class Program
         do
         {
             Console.WriteLine("Menü:");
-            Console.WriteLine("1. Fahrzeug hinzufügen");
-            Console.WriteLine("2. Flotte anzeigen");
-            Console.WriteLine("3. Flotte speichern");
-            Console.WriteLine("4. Flotte laden");
-            Console.WriteLine("0. Beenden");
+            Console.WriteLine("1 - Fahrzeug hinzufügen");
+            Console.WriteLine("2 - Flotte anzeigen");
+            Console.WriteLine("3 - Flotte speichern");
+            Console.WriteLine("4 - Flotte laden");
+            Console.WriteLine("5 - Nach Name suchen");
+            Console.WriteLine("6 - Nach Name sortieren");
+            Console.WriteLine("0 - Beenden");
             auswahl = Console.ReadLine() ?? string.Empty;
 
             switch (auswahl)
@@ -95,6 +97,35 @@ public class Program
                     FlotteLaden(flotte);
                     break;
 
+                case "5":
+                    Console.Write("Suchbegriff: ");
+                    string suchbegriff = (Console.ReadLine() ?? string.Empty).Trim();
+                    if (string.IsNullOrWhiteSpace(suchbegriff))
+                    {
+                        Console.WriteLine("Bitte einen Suchbegriff eingeben.");
+                        break;
+                    }
+
+                    List<Transportmittel> treffer = SucheNachName(flotte, suchbegriff);
+                    if (treffer.Count == 0)
+                    {
+                        Console.WriteLine("Kein passendes Fahrzeug gefunden.");
+                    }
+                    else
+                    {
+                        foreach (Transportmittel fahrzeug in treffer)
+                        {
+                            fahrzeug.Vorstellen();
+                        }
+                    }
+                    Console.WriteLine($"{treffer.Count} Treffer.");
+                    break;
+
+                case "6":
+                    flotte.Sort(new TransportmittelNameComparer());
+                    Console.WriteLine("Flotte alphabetisch nach Namen sortiert.");
+                    break;
+
                 case "0":
                     Console.Write("Flotte vor dem Beenden speichern? (ja/nein): ");
                     string speichern = Console.ReadLine() ?? string.Empty;
@@ -110,6 +141,20 @@ public class Program
             }
         }
         while (auswahl != "0");
+    }
+
+    private static List<Transportmittel> SucheNachName(List<Transportmittel> flotte, string suchbegriff)
+    {
+        List<Transportmittel> treffer = new List<Transportmittel>();
+        foreach (Transportmittel fahrzeug in flotte)
+        {
+            if (fahrzeug.Name.Contains(suchbegriff, StringComparison.OrdinalIgnoreCase))
+            {
+                treffer.Add(fahrzeug);
+            }
+        }
+
+        return treffer;
     }
 
     public static void FlotteSpeichern(List<Transportmittel> flotte)

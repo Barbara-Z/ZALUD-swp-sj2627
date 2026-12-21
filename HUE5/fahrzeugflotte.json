@@ -1,18 +1,18 @@
 [
   {
-    "Typ": "Fahrrad",
-    "Name": "Fahrrad"
-  },
-  {
-    "Typ": "Lieferwagen",
-    "Name": "Lieferwagen"
+    "Typ": "AutonomesTaxi",
+    "Name": "Autonomes Taxi"
   },
   {
     "Typ": "Drohne",
     "Name": "Drohne"
   },
   {
-    "Typ": "AutonomesTaxi",
-    "Name": "Autonomes Taxi"
+    "Typ": "Fahrrad",
+    "Name": "Fahrrad"
+  },
+  {
+    "Typ": "Lieferwagen",
+    "Name": "Lieferwagen"
   }
 ]
